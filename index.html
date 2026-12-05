@@ -37,18 +37,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ig{width:20px;height:20px;flex:none}
 
 .prof{max-width:935px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 0}
-.top{display:flex;align-items:center;gap:clamp(22px,7vw,84px)}
-.av{flex:none;display:block;width:clamp(88px,22vw,154px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--wall),#7fe3d9,var(--acc),#ffb36b,var(--wall))}
-.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);background:#14292d;color:#d6ecec}
-.av svg{width:44%;height:44%}
-.who{flex:1}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av who" "bio bio" "acts acts";column-gap:clamp(22px,7vw,84px);align-items:center}
+.av{grid-area:av;display:block;width:clamp(88px,22vw,154px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--wall),#7fe3d9,var(--acc),#ffb36b,var(--wall))}
+.av img{display:block;width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);object-fit:cover;background:#14292d}
+.av:hover{filter:brightness(1.08)}
+.who{grid-area:who}
+.bio{grid-area:bio}
+.acts{grid-area:acts}
+@media(min-width:736px){.phead{grid-template-areas:"av who" "av bio" "av acts";align-items:start}.av{align-self:center}.bio{margin-top:14px}}
 .handle{margin:0;font:800 clamp(30px,5.4vw,42px)/1 Archivo,"Arial Narrow",sans-serif;font-stretch:75%;overflow-wrap:anywhere}
 .stats{display:flex;gap:clamp(18px,5vw,44px);margin-top:14px}
 .stats div{display:grid;line-height:1.2}
 .stats b{font-size:18px;font-weight:700}
 .stats span{color:var(--muted);font-size:14px}
-.bio{margin:18px 0 0;font-size:16px;max-width:34em}
-.bio strong{display:block;font-size:17px;margin-bottom:2px}
+.bio{display:grid;gap:2px;margin:18px 0 0;font-size:16px;max-width:34em}
+.bio strong{font-size:17px}
+.bio .ev{margin-top:8px;color:var(--muted)}
+.bio .ev b{color:var(--ink)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;max-width:520px}
 .acts a,.acts button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border-radius:12px;border:0;font-weight:700;font-size:16px;text-decoration:none}
 .fol{background:var(--acc);color:var(--accink)}
@@ -135,7 +140,19 @@ body.picking .ph .ck{display:block}
 .toast{position:fixed;left:50%;bottom:20px;z-index:60;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);padding:12px 12px 12px 18px;border-radius:14px;background:#f2fafa;color:var(--wallink);font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.45);visibility:hidden;transform:translate(-50%,calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
 .toast.show{visibility:visible;transform:translate(-50%,0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .toast a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--wallink);color:#fff;font-weight:600;text-decoration:none}
-@media(prefers-reduced-motion:reduce){.coach .dot{animation:none;background:rgba(255,255,255,.3)}.toast{transition:none}}
+.fcard{position:fixed;left:50%;bottom:20px;z-index:70;display:flex;align-items:center;gap:12px;width:min(460px,calc(100% - 24px));padding:12px 8px 12px 12px;border-radius:18px;background:#f2fafa;color:var(--wallink);box-shadow:0 14px 40px rgba(0,0,0,.5);visibility:hidden;transform:translate(-50%,calc(100% + 40px));transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.fcard.show{visibility:visible;transform:translate(-50%,0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fcard img{flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,var(--wall),#7fe3d9,var(--acc),#ffb36b,var(--wall))}
+.fcard .tx{flex:1;display:grid;line-height:1.3}
+.fcard .tx b{font-size:17px}
+.fcard .tx span{font-size:14px;color:#3c5a5c}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none}
+.fbtn:hover{background:#ff8399}
+.fbtn svg{width:18px;height:18px}
+.fx{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#3c5a5c;display:grid;place-items:center}
+.fx:hover{background:rgba(5,32,31,.08)}
+.fx svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.coach .dot{animation:none;background:rgba(255,255,255,.3)}.toast,.fcard{transition:none}}
 
 @media(max-width:600px){
   .grid{gap:2px}
@@ -156,8 +173,8 @@ body.picking .ph .ck{display:block}
 </svg>
 
 <header class="prof">
-  <div class="top">
-    <a class="av" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener" aria-label="Perfil de @sebas_garzz en Instagram"><span><svg><use href="#cam"/></svg></span></a>
+  <div class="phead">
+    <a class="av" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener" aria-label="Ir al Instagram de @sebas_garzz"><img src="perfil.jpg" alt="Foto de perfil de @sebas_garzz"></a>
     <div class="who">
       <h1 class="handle">sebas_garzz</h1>
       <div class="stats">
@@ -166,11 +183,15 @@ body.picking .ph .ck{display:block}
         <div><b>1</b><span>noche</span></div>
       </div>
     </div>
-  </div>
-  <p class="bio"><strong>Las fotos de la noche</strong>Búscate, ábrela y guárdala en tu celular. Si la subes, etiquétame.</p>
-  <div class="acts">
-    <a class="fol" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg>Seguir</a>
-    <button class="sec" id="ver" type="button">Ver fotos</button>
+    <div class="bio">
+      <strong>Tiaan!</strong>
+      <span>Fotógrafo de eventos</span>
+      <span class="ev"><b>Las fotos de la noche.</b> Búscate, ábrela y guárdala en tu celular.</span>
+    </div>
+    <div class="acts">
+      <a class="fol" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg>Seguir</a>
+      <button class="sec" id="ver" type="button">Ver fotos</button>
+    </div>
   </div>
   <div class="hl" id="hl" aria-label="Destacadas">
     <button type="button" data-id="0893"><span class="ring"><img src="mini/DSC_0893.jpg" alt=""></span>Llegada</button>
@@ -221,6 +242,13 @@ body.picking .ph .ck{display:block}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="fcard" id="fcard" role="status" aria-live="polite">
+  <img src="perfil.jpg" alt="">
+  <div class="tx"><b>¿Te gusta lo que ves?</b><span>Sígueme en Instagram: @sebas_garzz</span></div>
+  <a class="fbtn" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Seguir</a>
+  <button class="fx" id="fx" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <script>
 {
@@ -321,7 +349,7 @@ sc.addEventListener('scroll', () => {
   });
 }, { passive: true });
 sc.addEventListener('touchstart', hideCoach, { passive: true });
-sc.addEventListener('contextmenu', hideCoach);
+sc.addEventListener('contextmenu', () => { hideCoach(); followCard(); });
 addEventListener('resize', () => { if (!lb.hidden) jump(cur); });
 
 $('x').addEventListener('click', close);
@@ -386,9 +414,19 @@ function toast(msg, link) {
   T.classList.add('show');
   clearTimeout(tt); tt = setTimeout(() => T.classList.remove('show'), 7000);
 }
+let ft = 0;
+function followCard() {
+  followed = true;
+  T.classList.remove('show');
+  $('fcard').classList.add('show');
+  clearTimeout(ft); ft = setTimeout(() => $('fcard').classList.remove('show'), 10000);
+}
+$('fx').addEventListener('click', () => { clearTimeout(ft); $('fcard').classList.remove('show'); });
+
 function fail(e) {
   const c = e && e.code;
   if (c === 'declined') return;
+  clearTimeout(ft); $('fcard').classList.remove('show');
   if (c === 'rate_limited') return toast('Espera un momento y vuelve a intentarlo.');
   if (c === 'host_unavailable') return toast('Esta app no deja guardar archivos. Mantén presionada la foto para guardarla.');
   if (c === 'too_large') return toast('Son demasiadas a la vez. Elige menos fotos.');
@@ -410,11 +448,10 @@ $('dlb').addEventListener('click', async () => {
   if (!dls) return;
   const id = ids[cur], b = $('dlb');
   b.disabled = true;
+  followCard();
   try {
     const blob = await getBlob(id);
     await dls.save({ filename: `sebas_garzz_${id}.jpg`, data: blob });
-    followed = true;
-    toast('Listo, ya la tienes. Si la subes, etiquétame: @sebas_garzz', true);
   } catch (e) { fail(e); }
   finally { b.disabled = false; }
 });
@@ -453,6 +490,7 @@ $('zip').addEventListener('click', async () => {
   if (!dls || !sel.size) return;
   const list = [...sel].sort((a, b) => a - b).map(i => ids[i]), b = $('zip');
   b.disabled = true;
+  followCard();
   try {
     let blob, filename;
     if (list.length === 1) { blob = await getBlob(list[0]); filename = `sebas_garzz_${list[0]}.jpg`; }
@@ -460,8 +498,6 @@ $('zip').addEventListener('click', async () => {
     b.textContent = 'Guardando…';
     await dls.save({ filename, data: blob });
     setPicking(false);
-    followed = true;
-    toast(list.length === 1 ? 'Listo, ya la tienes. Si la subes, etiquétame: @sebas_garzz' : 'Listo, ya las tienes. Si subes alguna, etiquétame: @sebas_garzz', true);
   } catch (e) { fail(e); countSel(); }
   finally { b.disabled = !sel.size; }
 });
