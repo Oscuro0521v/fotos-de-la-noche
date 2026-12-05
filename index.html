@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos de la noche</title>
+<link rel="artifact-thumbnail" href="portada.jpg">
+<meta name="description" content="201 fotos de la noche por @sebas_garzz. Búscate y guárdala.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Las fotos de la noche">
+<meta property="og:description" content="201 fotos por @sebas_garzz. Búscate y guárdala.">
+<meta property="og:image" content="https://oscuro0521v.github.io/fotos-de-la-noche/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm and personal, a friend handing over the photos, never a shop window.
+IDEA: the photographer's own profile page, where the night's photos are the posts.
+PICTURE: a profile header (ringed avatar, handle, stats, follow, highlight circles) over a three-column photo grid.
+COLOUR and TYPE: deep night teal #0b1618, club-wall turquoise #17a6b0, coral accent #ff6a85; Archivo condensed 800 + Inter.
+LAYOUT: one 935px column, profile then highlights then grid; full-screen glowing viewer; turquoise closing band.
+*/
+:root{color-scheme:dark;--wall:#17a6b0;--wallink:#05201f;--bg:#0b1618;--card:#12252a;--line:#1d3439;--ink:#eef7f7;--muted:#9db8ba;--acc:#ff6a85;--accink:#2a0611;--stripes:repeating-linear-gradient(135deg,transparent 0 54px,rgba(255,255,255,.28) 54px 58px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ig{width:20px;height:20px;flex:none}
+
+.prof{max-width:935px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 0}
+.top{display:flex;align-items:center;gap:clamp(22px,7vw,84px)}
+.av{flex:none;display:block;width:clamp(88px,22vw,154px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--wall),#7fe3d9,var(--acc),#ffb36b,var(--wall))}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);background:#14292d;color:#d6ecec}
+.av svg{width:44%;height:44%}
+.who{flex:1}
+.handle{margin:0;font:800 clamp(30px,5.4vw,42px)/1 Archivo,"Arial Narrow",sans-serif;font-stretch:75%;overflow-wrap:anywhere}
+.stats{display:flex;gap:clamp(18px,5vw,44px);margin-top:14px}
+.stats div{display:grid;line-height:1.2}
+.stats b{font-size:18px;font-weight:700}
+.stats span{color:var(--muted);font-size:14px}
+.bio{margin:18px 0 0;font-size:16px;max-width:34em}
+.bio strong{display:block;font-size:17px;margin-bottom:2px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;max-width:520px}
+.acts a,.acts button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border-radius:12px;border:0;font-weight:700;font-size:16px;text-decoration:none}
+.fol{background:var(--acc);color:var(--accink)}
+.fol:hover{background:#ff8399}
+.sec{background:#1d3439;color:var(--ink)}
+.sec:hover{background:#26444a}
+
+.hl{display:flex;gap:clamp(14px,3vw,34px);overflow-x:auto;padding:26px 2px 8px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl button{flex:none;display:grid;justify-items:center;gap:7px;width:80px;padding:0;border:0;background:none;font-size:13px;font-weight:600}
+.ring{display:block;width:76px;height:76px;border-radius:50%;padding:3px;border:2px solid #3b6066}
+.hl img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 30%;pointer-events:none;-webkit-touch-callout:none}
+.hl button:hover .ring{border-color:var(--wall)}
+
+.tabs{max-width:935px;margin:18px auto 0;border-top:1px solid var(--line);display:flex;justify-content:center}
+.tabs span{display:inline-flex;align-items:center;gap:8px;margin-top:-1px;padding:13px 6px;border-top:2px solid var(--ink);font-weight:600;font-size:14px}
+.tabs svg{width:16px;height:16px}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:935px;margin:0 auto;padding:8px 12px;background:rgba(11,22,24,.95);border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}
+.bar .t{color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3a5a5f;background:transparent;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--ink)}
+.btn.hot{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.hot:hover{background:#ff8399}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:20px;height:20px}
+body:not(.picking) .pk,body.picking .np,body.nodl .dl{display:none}
+body:not(.nodl) .hold{display:none}
+.mouse{display:none}
+@media(hover:hover) and (pointer:fine){.mouse{display:inline}.touch{display:none}}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:935px;margin:4px auto 0}
+.ph{position:relative;display:block;aspect-ratio:4/5;padding:0;border:0;overflow:hidden;background:var(--card)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-touch-callout:none}
+.ph:hover img{filter:brightness(1.12)}
+.ph .n{position:absolute;left:7px;bottom:5px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.ph .ck{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);display:none}
+body.picking .ph .ck{display:block}
+.ph.on{outline:3px solid var(--acc);outline-offset:-3px}
+.ph.on img{opacity:.72}
+.ph.on .ck{background:var(--acc);border-color:var(--acc)}
+.ph.on .ck::after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid var(--accink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.inv{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:10px 8px;padding:16px 18px;border-radius:12px;background:var(--card);color:var(--muted)}
+.inv p{margin:0}
+.inv b{color:var(--ink)}
+.inv a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink)}
+
+.outro{background-color:var(--wall);background-image:var(--stripes);color:var(--wallink);margin-top:clamp(36px,5vw,64px);padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.outro .in{max-width:680px;margin:0 auto;text-align:center;display:grid;justify-items:center;gap:14px}
+.outro h2{font:800 clamp(32px,5vw,44px)/1.05 Archivo,"Arial Narrow",sans-serif;font-stretch:75%;margin:0;text-wrap:balance}
+.outro p{margin:0;font-size:17px;font-weight:500}
+.outro .big{width:40px;height:40px}
+.b1{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--wallink);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.b1:hover{background:#0c3836}
+
+.lb{position:fixed;inset:0;z-index:50;overflow:hidden;background:#040a0b;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb[hidden]{display:none}
+.amb{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(48px) saturate(1.5) brightness(.42);pointer-events:none}
+.lbtop,.sc,.lbbot{position:relative;z-index:1}
+.lbtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 16px;color:#d4e4e5;font-size:15px}
+.ico{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.ico:hover{background:rgba(255,255,255,.22)}
+.ico svg{width:22px;height:22px}
+.sc{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.sc::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;position:relative;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
+.sl img{position:absolute;inset:0;margin:auto;display:block;width:auto;height:auto;max-width:calc(100% - 32px);max-height:calc(100% - 8px);border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.55);-webkit-touch-callout:default}
+.nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%)}
+.prev{left:12px}.next{right:12px}
+.coach{position:absolute;left:50%;top:50%;z-index:3;display:grid;justify-items:center;gap:6px;width:max-content;max-width:80%;padding:20px 24px;border-radius:18px;background:rgba(4,10,11,.78);color:#fff;text-align:center;font-size:15px;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:opacity .3s}
+.coach.show{opacity:1}
+.coach b{font-size:17px}
+.coach .dot{width:56px;height:56px;margin-bottom:6px;border-radius:50%;border:3px solid #fff;animation:press 1.4s ease-in-out infinite}
+@keyframes press{0%,100%{transform:scale(1);background:transparent}50%{transform:scale(.78);background:rgba(255,255,255,.4)}}
+.lbbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px 18px;text-align:center}
+.lbbot .btn.hot{min-height:52px;padding:0 28px;font-size:17px;box-shadow:0 8px 24px rgba(255,106,133,.35)}
+.hold{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:600}
+.hold svg{width:20px;height:20px;flex:none}
+.tag{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#c4d6d7;font-size:14px;text-decoration:none}
+.tag b{color:#fff;font-weight:600}
+.tag:hover b{text-decoration:underline}
+
+.toast{position:fixed;left:50%;bottom:20px;z-index:60;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);padding:12px 12px 12px 18px;border-radius:14px;background:#f2fafa;color:var(--wallink);font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.45);visibility:hidden;transform:translate(-50%,calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.toast.show{visibility:visible;transform:translate(-50%,0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--wallink);color:#fff;font-weight:600;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.coach .dot{animation:none;background:rgba(255,255,255,.3)}.toast{transition:none}}
+
+@media(max-width:600px){
+  .grid{gap:2px}
+  .ph .n{font-size:11px;left:5px;bottom:3px}
+  .stats b{font-size:17px}
+  .stats span{font-size:13px}
+  .nav{display:none}
+  .sl img{max-width:calc(100% - 12px)}
+}
+</style>
+</head>
+<body class="nodl">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="dlico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 8.2h3.6l1.8-2.6h6.2l1.8 2.6h3.6v11H3.5z"/><circle cx="12" cy="13.6" r="3.7"/></symbol>
+  <symbol id="gridico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+</svg>
+
+<header class="prof">
+  <div class="top">
+    <a class="av" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener" aria-label="Perfil de @sebas_garzz en Instagram"><span><svg><use href="#cam"/></svg></span></a>
+    <div class="who">
+      <h1 class="handle">sebas_garzz</h1>
+      <div class="stats">
+        <div><b class="total">201</b><span>fotos</span></div>
+        <div><b>5</b><span>destacadas</span></div>
+        <div><b>1</b><span>noche</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="bio"><strong>Las fotos de la noche</strong>Búscate, ábrela y guárdala en tu celular. Si la subes, etiquétame.</p>
+  <div class="acts">
+    <a class="fol" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg>Seguir</a>
+    <button class="sec" id="ver" type="button">Ver fotos</button>
+  </div>
+  <div class="hl" id="hl" aria-label="Destacadas">
+    <button type="button" data-id="0893"><span class="ring"><img src="mini/DSC_0893.jpg" alt=""></span>Llegada</button>
+    <button type="button" data-id="0951"><span class="ring"><img src="mini/DSC_0951.jpg" alt=""></span>Looks</button>
+    <button type="button" data-id="0989"><span class="ring"><img src="mini/DSC_0989.jpg" alt=""></span>Neón</button>
+    <button type="button" data-id="0984"><span class="ring"><img src="mini/DSC_0984.jpg" alt=""></span>DJ</button>
+    <button type="button" data-id="1014"><span class="ring"><img src="mini/DSC_1014.jpg" alt=""></span>Pista</button>
+  </div>
+</header>
+
+<div class="tabs" id="fotos"><span><svg><use href="#gridico"/></svg>Fotos</span></div>
+
+<div class="bar dl">
+  <span class="t np">Toca una foto para abrirla</span>
+  <span class="t pk" id="cnt">Toca las fotos que quieras</span>
+  <span class="sp"></span>
+  <button class="btn np" id="pick" type="button">Elegir varias</button>
+  <button class="btn hot pk" id="zip" type="button" disabled>Descargar</button>
+  <button class="btn pk" id="done" type="button">Cancelar</button>
+</div>
+
+<main class="grid" id="grid" aria-label="Fotos"></main>
+
+<section class="outro">
+  <div class="in">
+    <svg class="ig big" aria-hidden="true"><use href="#ig"/></svg>
+    <h2>¿Te gustaron las fotos?</h2>
+    <p>Si subes alguna, etiquétame: @sebas_garzz. Y si quieres ver más de lo que hago, sígueme en Instagram.</p>
+    <a class="b1" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg>Seguir a @sebas_garzz</a>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto en grande" hidden>
+  <div class="amb" id="amb"></div>
+  <div class="lbtop">
+    <span id="lbn"></span>
+    <button class="ico" id="x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sc" id="sc"></div>
+  <div class="coach" id="coach" aria-hidden="true"><span class="dot"></span><b class="touch">Mantén presionada la foto</b><span class="touch">y toca Guardar</span><b class="mouse">Clic derecho en la foto</b><span class="mouse">y elige Guardar imagen</span></div>
+  <button class="ico nav prev" id="prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="ico nav next" id="next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lbbot">
+    <button class="btn hot dl" id="dlb" type="button"><svg><use href="#dlico"/></svg>Descargar foto</button>
+    <p class="hold"><svg aria-hidden="true"><use href="#dlico"/></svg><span class="touch">Mantén presionada la foto para guardarla</span><span class="mouse">Clic derecho en la foto › Guardar imagen</span></p>
+    <a class="tag" href="https://www.instagram.com/sebas_garzz/" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg><span>Si la subes, etiqueta a <b>@sebas_garzz</b></span></a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const IG = 'https://www.instagram.com/sebas_garzz/';
+const SKIP = new Set([978, 986]);
+const ids = [];
+for (let n = 892; n <= 1094; n++) if (!SKIP.has(n)) ids.push(String(n).padStart(4, '0'));
+const $ = s => document.getElementById(s);
+const grid = $('grid'), sc = $('sc'), lb = $('lb'), T = $('toast'), amb = $('amb'), coach = $('coach'), body = document.body;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const full = id => `fotos/DSC_${id}.jpg`;
+let cur = 0, dls = null, picking = false, lastFocus = null, tick = 0, tt = 0, ct = 0, followed = false;
+const sel = new Set(), blobs = new Map();
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const web = {
+  async save({ filename, data }) {
+    if (isIOS && /\.jpe?g$/i.test(filename) && navigator.canShare) {
+      const file = new File([data], filename, { type: 'image/jpeg' });
+      if (navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return { status: 'saved' }; }
+        catch (e) { if (e && e.name === 'AbortError') throw { code: 'declined' }; }
+      }
+    }
+    const url = URL.createObjectURL(data);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return { status: 'saved' };
+  }
+};
+
+document.querySelectorAll('.total').forEach(e => { e.textContent = ids.length; });
+
+const invite = `<aside class="inv"><p>¿Ya te encontraste? Si te gustan, en Instagram estoy como <b>@sebas_garzz</b>.</p><a href="${IG}" target="_blank" rel="noopener"><svg class="ig"><use href="#ig"/></svg>Seguir</a></aside>`;
+grid.innerHTML = ids.map((id, i) => (i === 42 ? invite : '') +
+  `<button class="ph" type="button" data-i="${i}" aria-label="Foto ${id}"><img src="mini/DSC_${id}.jpg" alt="" loading="lazy" decoding="async"><span class="n">${id}</span><span class="ck" aria-hidden="true"></span></button>`).join('');
+sc.innerHTML = ids.map(id => `<figure class="sl"><img alt="Foto ${id}" width="1080" height="1350" decoding="async"></figure>`).join('');
+const slides = [...sc.children];
+const cells = [...grid.querySelectorAll('.ph')];
+
+function load(i) {
+  for (let k = i - 1; k <= i + 1; k++) {
+    const im = slides[k] && slides[k].firstChild;
+    if (im && !im.getAttribute('src')) im.src = full(ids[k]);
+  }
+}
+function setInfo() {
+  $('lbn').textContent = `Foto ${ids[cur]} · ${cur + 1} de ${ids.length}`;
+  amb.style.backgroundImage = `url("mini/DSC_${ids[cur]}.jpg")`;
+  if (dls === web) getBlob(ids[cur]).catch(() => {});
+}
+function setHash() { try { history.replaceState(null, '', '#foto-' + ids[cur]); } catch (e) {} }
+function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+function jump(i) { sc.scrollLeft = i * sc.clientWidth; }
+function hideCoach() { coach.classList.remove('show'); clearTimeout(ct); }
+
+function open(i) {
+  lastFocus = document.activeElement;
+  cur = i; lb.hidden = false; body.classList.add('lock');
+  load(i); setInfo(); setHash(); jump(i);
+  requestAnimationFrame(() => jump(i));
+  $('x').focus();
+  if (body.classList.contains('nodl') && !store.get('coach')) {
+    store.set('coach', '1');
+    coach.classList.add('show');
+    ct = setTimeout(hideCoach, 4200);
+  }
+}
+function close() {
+  hideCoach();
+  lb.hidden = true; body.classList.remove('lock'); clearHash();
+  const c = cells[cur];
+  if (lastFocus && lastFocus.closest && lastFocus.closest('#hl')) lastFocus.focus();
+  else if (c) { c.scrollIntoView({ block: 'nearest' }); c.focus({ preventScroll: true }); }
+  if (!followed) {
+    followed = true;
+    setTimeout(() => toast('¿Te gustaron? En Instagram estoy como @sebas_garzz.', true), 700);
+  }
+}
+function go(d) {
+  const i = Math.max(0, Math.min(ids.length - 1, cur + d));
+  load(i);
+  sc.scrollTo({ left: i * sc.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+sc.addEventListener('scroll', () => {
+  if (tick) return;
+  tick = requestAnimationFrame(() => {
+    tick = 0;
+    if (!sc.clientWidth || lb.hidden) return;
+    const i = Math.round(sc.scrollLeft / sc.clientWidth);
+    if (i !== cur && slides[i]) { cur = i; load(i); setInfo(); setHash(); hideCoach(); }
+  });
+}, { passive: true });
+sc.addEventListener('touchstart', hideCoach, { passive: true });
+sc.addEventListener('contextmenu', hideCoach);
+addEventListener('resize', () => { if (!lb.hidden) jump(cur); });
+
+$('x').addEventListener('click', close);
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  else if (e.key === 'Escape') close();
+});
+
+function fromHash() {
+  const m = location.hash.match(/^#foto-(\d{4})$/);
+  const i = m ? ids.indexOf(m[1]) : -1;
+  if (i >= 0) open(i); else if (!lb.hidden) close();
+}
+addEventListener('hashchange', fromHash);
+fromHash();
+
+$('ver').addEventListener('click', () => $('fotos').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+$('hl').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = ids.indexOf(b.dataset.id);
+  if (i >= 0) open(i);
+});
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.ph');
+  if (!b) return;
+  const i = +b.dataset.i;
+  if (picking) toggle(i, b); else open(i);
+});
+
+function toggle(i, b) {
+  if (sel.has(i)) sel.delete(i); else sel.add(i);
+  b.classList.toggle('on', sel.has(i));
+  b.setAttribute('aria-pressed', sel.has(i));
+  countSel();
+}
+function countSel() {
+  $('cnt').textContent = sel.size ? (sel.size === 1 ? '1 foto elegida' : `${sel.size} fotos elegidas`) : 'Toca las fotos que quieras';
+  $('zip').disabled = !sel.size;
+  $('zip').textContent = sel.size > 1 ? `Descargar ${sel.size} (.zip)` : 'Descargar';
+}
+function setPicking(on) {
+  picking = on; body.classList.toggle('picking', on);
+  if (!on) { sel.clear(); cells.forEach(c => { c.classList.remove('on'); c.removeAttribute('aria-pressed'); }); }
+  else cells.forEach(c => c.setAttribute('aria-pressed', 'false'));
+  countSel();
+}
+$('pick').addEventListener('click', () => setPicking(true));
+$('done').addEventListener('click', () => setPicking(false));
+
+function toast(msg, link) {
+  T.replaceChildren();
+  const s = document.createElement('span'); s.textContent = msg; T.append(s);
+  if (link) {
+    const a = document.createElement('a'); a.href = IG; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Seguir';
+    T.append(a);
+  }
+  T.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => T.classList.remove('show'), 7000);
+}
+function fail(e) {
+  const c = e && e.code;
+  if (c === 'declined') return;
+  if (c === 'rate_limited') return toast('Espera un momento y vuelve a intentarlo.');
+  if (c === 'host_unavailable') return toast('Esta app no deja guardar archivos. Mantén presionada la foto para guardarla.');
+  if (c === 'too_large') return toast('Son demasiadas a la vez. Elige menos fotos.');
+  if (c && c !== 'bad_request') { dls = null; body.classList.add('nodl'); return toast('Mantén presionada la foto para guardarla.'); }
+  toast('No se pudo cargar la foto. Revisa tu conexión y vuelve a intentarlo.');
+}
+
+function getBlob(id) {
+  if (!blobs.has(id)) {
+    const p = fetch(full(id)).then(r => { if (!r.ok) throw new Error('http'); return r.blob(); });
+    p.catch(() => blobs.delete(id));
+    blobs.set(id, p);
+    if (blobs.size > 4) blobs.delete(blobs.keys().next().value);
+  }
+  return blobs.get(id);
+}
+
+$('dlb').addEventListener('click', async () => {
+  if (!dls) return;
+  const id = ids[cur], b = $('dlb');
+  b.disabled = true;
+  try {
+    const blob = await getBlob(id);
+    await dls.save({ filename: `sebas_garzz_${id}.jpg`, data: blob });
+    followed = true;
+    toast('Listo, ya la tienes. Si la subes, etiquétame: @sebas_garzz', true);
+  } catch (e) { fail(e); }
+  finally { b.disabled = false; }
+});
+
+const CRC = new Uint32Array(256);
+for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; }
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+
+async function makeZip(list, onStep) {
+  const parts = [], dir = [], te = new TextEncoder();
+  const TIME = 22 << 11, DATE = ((2026 - 1980) << 9) | (12 << 5) | 4;
+  let off = 0, dirSize = 0;
+  for (let k = 0; k < list.length; k++) {
+    onStep(k);
+    const id = list[k];
+    const r = await fetch(full(id));
+    if (!r.ok) throw new Error('http');
+    const data = new Uint8Array(await r.arrayBuffer());
+    const name = te.encode(`sebas_garzz_${id}.jpg`), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(10, TIME, true); h.setUint16(12, DATE, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(12, TIME, true); c.setUint16(14, DATE, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    parts.push(h, name, data); dir.push(c, name);
+    off += 30 + name.length + data.length; dirSize += 46 + name.length;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, list.length, true); end.setUint16(10, list.length, true);
+  end.setUint32(12, dirSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...dir, end], { type: 'application/zip' });
+}
+
+$('zip').addEventListener('click', async () => {
+  if (!dls || !sel.size) return;
+  const list = [...sel].sort((a, b) => a - b).map(i => ids[i]), b = $('zip');
+  b.disabled = true;
+  try {
+    let blob, filename;
+    if (list.length === 1) { blob = await getBlob(list[0]); filename = `sebas_garzz_${list[0]}.jpg`; }
+    else { blob = await makeZip(list, k => { b.textContent = `Preparando ${k + 1} de ${list.length}…`; }); filename = 'fotos_sebas_garzz.zip'; }
+    b.textContent = 'Guardando…';
+    await dls.save({ filename, data: blob });
+    setPicking(false);
+    followed = true;
+    toast(list.length === 1 ? 'Listo, ya la tienes. Si la subes, etiquétame: @sebas_garzz' : 'Listo, ya las tienes. Si subes alguna, etiquétame: @sebas_garzz', true);
+  } catch (e) { fail(e); countSel(); }
+  finally { b.disabled = !sel.size; }
+});
+
+const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+if (!inClaude) {
+  dls = web;
+  body.classList.remove('nodl');
+  $('dlb').lastChild.textContent = isIOS ? 'Guardar en Fotos' : 'Descargar foto';
+} else (async () => {
+  try { dls = await window.claude.use('downloads'); }
+  catch (e) { dls = null; }
+  body.classList.toggle('nodl', !dls);
+})();
+}
+</script>
+</body>
+</html>
